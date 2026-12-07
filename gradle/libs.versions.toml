@@ -11,7 +11,7 @@ arrow = "2.3.0.1"
 swagger-ui = "5.36.0"
 kover = "0.9.11"
 consultation = "0.5.1-alpha.1"
-ktor = "3.6.0"
+ktor = "3.6.2"
 bootstrap = "5.3.8"
 
 [libraries]
