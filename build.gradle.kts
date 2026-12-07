@@ -1,6 +1,4 @@
-import org.jetbrains.kotlin.gradle.dsl.JvmDefaultMode
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
-import org.jetbrains.kotlin.gradle.dsl.KotlinVersion
 import org.springframework.boot.gradle.tasks.bundling.BootBuildImage
 
 plugins {
@@ -68,14 +66,9 @@ kotlin {
 
     target {
         compilerOptions {
-            javaParameters = true
-            jvmDefault = JvmDefaultMode.ENABLE
             jvmTarget = JvmTarget.fromTarget(libs.versions.java.get())
-            apiVersion = KotlinVersion.DEFAULT
-            languageVersion = KotlinVersion.DEFAULT
             freeCompilerArgs.addAll(
                 "-Xjsr305=strict",
-                "-Xconsistent-data-class-copy-visibility",
             )
         }
     }
