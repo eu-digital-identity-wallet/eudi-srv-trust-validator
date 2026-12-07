@@ -13,6 +13,7 @@ kover = "0.9.11"
 consultation = "0.5.1-alpha.1"
 ktor = "3.6.2"
 bootstrap = "5.3.8"
+bouncy-castle = "1.87"
 
 [libraries]
 kotlin-bom = { module = "org.jetbrains.kotlin:kotlin-bom", version.ref = "kotlin" }
@@ -47,6 +48,7 @@ ktor-client-cio = { module = "io.ktor:ktor-client-cio" }
 ktor-client-content-negotiation = { module = "io.ktor:ktor-client-content-negotiation" }
 ktor-serialization-kotlinx-json = { module = "io.ktor:ktor-serialization-kotlinx-json" }
 bootstrap = { module = "org.webjars:bootstrap", version.ref = "bootstrap" }
+bouncy-castle-pkix = { module = "org.bouncycastle:bcpkix-jdk18on", version.ref = "bouncy-castle" }
 
 [plugins]
 spring-boot = { id = "org.springframework.boot", version.ref = "spring-boot" }

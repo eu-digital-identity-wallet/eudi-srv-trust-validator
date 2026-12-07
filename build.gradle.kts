@@ -42,6 +42,7 @@ dependencies {
     implementation(libs.dss.policy.jaxb)
     implementation(libs.dss.utils.google.guava)
     implementation(libs.consultation.lote)
+    implementation(libs.bouncy.castle.pkix)
 
     implementation(libs.spring.boot.starter.webflux)
     implementation(libs.spring.boot.starter.security)
