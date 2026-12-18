@@ -26,6 +26,24 @@ Currently, the following sources for Trust Anchors are supported:
 2. Lists of Trusted Entities (LoTEs), based on [ETSI TS 119 602](https://www.etsi.org/deliver/etsi_ts/119600_119699/119602/01.01.01_60/ts_119602v010101p.pdf)
 3. Java KeyStores
 
+> [!IMPORTANT]
+>
+> **This application is a testing tool. Please do not deploy it in a production environment as-is.**
+>
+> The service is intended for development, integration testing and validation scenarios only. It is not hardened for production use: its APIs are not authenticated, and several security and operational controls that production services require are deliberately absent. The table below documents these design decisions — along with the risks they create and what must be done before any production use.
+>
+> | Area | Design decision / current behaviour | Production risk | Required before production use |
+> | --- | --- | --- | --- |
+> | Authentication | No endpoint (`POST /trust`, `/validate` UI, `/swagger-ui`, actuator) requires authentication. The only security configuration disables CSRF and opens CORS. No user store, API keys or OAuth2 is defined, and the OpenAPI spec declares no security scheme. | Anyone with network access can query trust decisions and submit expensive validations; no accountability or audit trail. | Add authentication and authorization — e.g. an authenticating reverse proxy (mTLS/OIDC) or a Spring Security filter chain — and restrict network exposure. |
+> | CORS | CORS is wide open: `cors.origins=*`, `cors.originPatterns=*`, `cors.methods=*`, `cors.headers=*` in `application.properties`, and `applyPermitDefaultValues()` in the security configuration. | Any website can invoke the API from a browser (cross-origin abuse). | Restrict CORS to known origins, or remove CORS entirely for server-to-server use. |
+> | Trust-source integrity | Signature verification of downloaded LoTEs is not implemented (see the [!CAUTION] note under Configuration); trust anchors are loaded from unverified remote lists. | An attacker who controls a LoTE endpoint or its transport can inject arbitrary trust anchors, making untrusted certificate chains validate as trusted. | Implement LoTE signature verification (ETSI TS 119 615) or rely only on integrity-protected sources such as signature-verified LoTLs. |
+> | Abuse / DoS protection | No rate limiting, quotas or throttling; each request may trigger PKIX validation with CRL/OCSP network revocation checks; the service uses an unbounded cached thread pool. | An unauthenticated attacker can exhaust CPU, memory, network and threads. | Add rate limiting, bound the thread pool, and cache validation results. |
+> | Actuator exposure | `management.endpoints.access.default=unrestricted`. | Internal details (health, metrics, configuration) are disclosed to any caller. | Restrict actuator access (authentication + explicit allowlist). |
+> | Error handling | `spring.web.error.include-stacktrace=ALWAYS`, and API error descriptions echo parse exception messages. | Stack traces leak class names, file paths and library versions to clients. | Disable stack traces in error responses and return sanitized messages. |
+> | Cache cleanup | Scheduled tasks delete the entire configured cache directory (`deleteRecursively()`), starting immediately at startup, with no path-safety checks. | A misconfigured cache `location` can recursively delete arbitrary directories. | Validate that the cache `location` points to a dedicated directory; prefer per-file expiration. |
+> | Logging | Default configuration enables DEBUG logging for the DSS library and actuator web endpoints and logs request details (`enableLoggingRequestDetails(true)`). | Verbose logs may capture sensitive request details. | Raise log levels and disable request-detail logging. |
+> | API surface | Swagger UI (`/swagger-ui`) and the OpenAPI specification (`/public/openapi.json`) are served publicly. | Full API documentation is available to attackers. | Hide behind authentication and network controls. |
+
 ## Disclaimer
 
 The released software is an initial development release version: 
