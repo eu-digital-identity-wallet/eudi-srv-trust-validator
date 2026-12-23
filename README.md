@@ -391,6 +391,14 @@ Description: Service Type Identifier of the Revocation Service, must be a valid 
 
 Trust Validator Service allows configuring a Java KeyStore that contains Trust Anchors. These Trust Anchors are used to verify any type of Provider.
 
+> [!IMPORTANT]
+>
+> EAA Verification Contexts (`EAA` and `EAAStatus`) are bound to a use case and
+> cannot be derived from the KeyStore configuration alone. To verify EAA
+> attestations using the KeyStore, configure the corresponding EAA Provider with
+> its use case (`TRUST_VALIDATOR_TRUST_SOURCES_EAA_PROVIDERS_XXX_USE_CASE`); no
+> LoTL or LoTE needs to be configured for it.
+
 Variable: `TRUST_VALIDATOR_TRUST_SOURCES_KEY_STORE_LOCATION`  
 Description: Location of the Java KeyStore that contains Trust Anchors, uses Spring Resource notation  
 

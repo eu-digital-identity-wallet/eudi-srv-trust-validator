@@ -46,45 +46,29 @@ suspend fun TrustSourcesConfigurationProperties.isChainTrustedForContextUsingKey
 
 private fun TrustSourcesConfigurationProperties.configuredVerificationContexts(): Set<VerificationContext> =
     buildSet {
-        fun TrustedListsConfigurationProperties?.isConfigured(): Boolean = null != this && (null != lotl || null != lote)
+        add(VerificationContext.WalletProviderAttestation)
+        add(VerificationContext.WalletOrKeyStorageStatus)
 
-        fun EAATrustedListsConfigurationProperties.isConfigured(): Boolean = null != lotl || null != lote
+        add(VerificationContext.PID)
+        add(VerificationContext.PIDStatus)
 
-        if (walletProviders.isConfigured()) {
-            add(VerificationContext.WalletProviderAttestation)
-            add(VerificationContext.WalletOrKeyStorageStatus)
-        }
+        add(VerificationContext.QEAA)
+        add(VerificationContext.QEAAStatus)
 
-        if (pidProviders.isConfigured()) {
-            add(VerificationContext.PID)
-            add(VerificationContext.PIDStatus)
-        }
-
-        if (qeaaProviders.isConfigured()) {
-            add(VerificationContext.QEAA)
-            add(VerificationContext.QEAAStatus)
-        }
-
-        if (pubEaaProviders.isConfigured()) {
-            add(VerificationContext.PubEAA)
-            add(VerificationContext.PubEAAStatus)
-        }
+        add(VerificationContext.PubEAA)
+        add(VerificationContext.PubEAAStatus)
 
         eaaProviders
             .orEmpty()
-            .filter { it.isConfigured() }
             .forEach { eaaProvider ->
                 add(VerificationContext.EAA(eaaProvider.useCase))
                 add(VerificationContext.EAAStatus(eaaProvider.useCase))
             }
 
-        if (wrpacProviders.isConfigured()) {
-            add(VerificationContext.WalletRelyingPartyAccessCertificate)
-        }
+        add(VerificationContext.WalletRelyingPartyAccessCertificate)
 
-        if (wrprcProviders.isConfigured()) {
-            add(VerificationContext.WalletRelyingPartyRegistrationCertificate)
-        }
+        add(VerificationContext.WalletRelyingPartyRegistrationCertificate)
+        add(VerificationContext.WalletRelyingPartyRegistrationCertificateStatus)
     }
 
 private suspend fun loadKeyStore(config: KeyStoreConfigurationProperties): KeyStore =
